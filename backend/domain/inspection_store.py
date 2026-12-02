@@ -24,4 +24,7 @@ def detail(conn, item):
     result["fit"] = conn.execute(
         "SELECT cut_low,cut_high,loss,calibration_digest FROM inspected_models WHERE inspection_id=%s",(item,),
     ).fetchone()
+    result["thread_order"] = conn.execute(
+        "SELECT id,code,state,allowance_cm,used_cm FROM thread_orders WHERE inspection_id=%s",(item,),
+    ).fetchone()
     return result
